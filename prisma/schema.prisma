@@ -26,4 +26,5 @@ model Cake {
   price Int // 0 is értelmes
   meret Int
   fajta CakeType
+  lactoseFree Boolean @default(false)
 }

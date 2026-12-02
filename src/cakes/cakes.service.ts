@@ -1,23 +1,28 @@
 import { Injectable } from '@nestjs/common';
 import { CreateCakeDto } from './dto/create-cake.dto.js';
 import { UpdateCakeDto } from './dto/update-cake.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class CakesService {
+  constructor(private readonly db: PrismaService) {}
   create(createCakeDto: CreateCakeDto) {
-    return 'This action adds a new cake';
+    return this.db.cake.create({data: createCakeDto});
   }
 
   findAll() {
-    return `This action returns all cakes`;
+    return this.db.cake.findMany();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} cake`;
+    return this.db.cake.findUniqueOrThrow({where: {id}});
   }
 
   update(id: number, updateCakeDto: UpdateCakeDto) {
-    return `This action updates a #${id} cake`;
+    return this.db.cake.update({
+      data: updateCakeDto,
+      where: {id}
+    });
   }
 
   remove(id: number) {
